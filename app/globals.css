@@ -1,0 +1,467 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: var(--font-inter), var(--font-poppins), system-ui, -apple-system, sans-serif;
+    @apply leading-relaxed overflow-x-hidden transition-colors duration-300;
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  /* Dark theme (Night) */
+  body, html.dark body {
+    @apply text-slate-200;
+    background: linear-gradient(135deg, #0a0b1e 0%, #1a1b3a 25%, #2d1b69 50%, #1a1b3a 75%, #0a0b1e 100%);
+  }
+
+  /* Light theme (Sunrise) */
+  html.light body {
+    @apply text-slate-800;
+    background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 25%, #fb923c 50%, #fed7aa 75%, #fff7ed 100%);
+  }
+
+
+  /* Light theme component overrides */
+  html.light .card {
+    @apply bg-white/80 border-slate-200;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.8) 100%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+
+  html.light .section-title {
+    @apply bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent;
+  }
+
+  html.light .text-slate-200,
+  html.light .text-slate-300 {
+    @apply text-slate-700;
+  }
+
+  html.light .text-slate-400 {
+    @apply text-slate-500;
+  }
+
+  html.light .bg-slate-800\/50,
+  html.light .bg-slate-800\/30 {
+    @apply bg-slate-50/80;
+  }
+
+  html.light .nav-link {
+    @apply text-slate-700 hover:text-indigo-600;
+  }
+}
+
+@layer components {
+  .loading-screen {
+    @apply fixed inset-0 bg-gradient-to-br from-gray-100 to-white dark:from-slate-900 dark:to-slate-800 flex items-center justify-center z-50;
+  }
+
+  .loading-spinner {
+    @apply text-center text-slate-700 dark:text-slate-200;
+  }
+
+  .spinner {
+    @apply w-12 h-12 border-2 border-indigo-400/40 border-t-indigo-600 dark:border-indigo-500/30 dark:border-t-indigo-500 rounded-full animate-spin mx-auto mb-4;
+  }
+
+  .btn {
+    @apply px-8 py-3 rounded-full font-medium transition-all duration-300 ease-in-out inline-flex items-center gap-2 cursor-pointer border-none outline-none;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:from-indigo-600 hover:to-purple-600 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/25;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-indigo-600 dark:text-slate-200 border-2 border-indigo-600 dark:border-indigo-500 hover:bg-indigo-600 dark:hover:bg-indigo-500 hover:text-white hover:-translate-y-1;
+  }
+
+  .section-title {
+    font-family: var(--font-poppins), system-ui, sans-serif;
+    @apply text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-500 bg-clip-text text-transparent;
+    text-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+    letter-spacing: -0.02em;
+  }
+
+  .section-subtitle {
+    @apply text-xl md:text-2xl text-slate-300 font-medium;
+    background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply bg-slate-800/30 backdrop-blur-lg border border-indigo-500/30 rounded-3xl p-8 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-indigo-500/25;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.4) 0%, rgba(51, 65, 85, 0.2) 100%);
+    box-shadow: 0 8px 32px rgba(99, 102, 241, 0.1);
+    will-change: transform;
+    transform: translateZ(0); /* Force hardware acceleration */
+  }
+
+  .social-link {
+    @apply w-12 h-12 flex items-center justify-center bg-indigo-100/80 dark:bg-indigo-500/10 border-2 border-indigo-300/50 dark:border-indigo-500/30 rounded-full text-indigo-600 dark:text-indigo-400 transition-all duration-300 hover:bg-indigo-600 dark:hover:bg-indigo-500 hover:text-white hover:-translate-y-1;
+  }
+
+  .nav-link {
+    @apply text-slate-200 font-medium transition-colors duration-300 hover:text-indigo-500 relative;
+  }
+
+  .nav-link::after {
+    @apply content-[''] absolute bottom-0 left-0 w-0 h-0.5 bg-indigo-500 transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .timeline-line {
+    @apply absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-indigo-500 to-purple-500;
+  }
+
+  .timeline-dot {
+    @apply absolute left-1/2 transform -translate-x-1/2 top-5 w-5 h-5 bg-indigo-600 dark:bg-indigo-500 border-4 border-white dark:border-slate-900 rounded-full z-10;
+  }
+
+  .form-input {
+    @apply w-full px-4 py-3 bg-white/80 dark:bg-slate-800/50 border-2 border-gray-300 dark:border-indigo-500/20 rounded-lg text-slate-700 dark:text-slate-200 placeholder-slate-500 dark:placeholder-slate-400 transition-colors duration-300 focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500;
+  }
+
+  .progress-bar {
+    @apply h-2 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all duration-1000 ease-out;
+  }
+
+  .skill-card {
+    @apply bg-white/80 dark:bg-slate-800/50 backdrop-blur-sm border border-gray-200 dark:border-indigo-500/20 rounded-2xl p-6 text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-indigo-600/20 dark:hover:shadow-indigo-500/10;
+  }
+
+  .stat-card {
+    @apply text-center p-6 bg-indigo-100/80 dark:bg-indigo-500/10 border border-indigo-300/50 dark:border-indigo-500/20 rounded-2xl transition-all duration-300 hover:-translate-y-2;
+  }
+
+  .skill-item {
+    @apply transition-all duration-300;
+  }
+
+  .skill-bar {
+    @apply relative overflow-hidden;
+  }
+
+  .skill-progress {
+    @apply relative;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent;
+  }
+
+  .animate-fadeInUp {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .animate-slideInLeft {
+    animation: slideInLeft 0.6s ease-out;
+  }
+
+  .animate-slideInRight {
+    animation: slideInRight 0.6s ease-out;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce 2s infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .animate-tilt {
+    animation: tilt 10s infinite linear;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-wiggle {
+    animation: wiggle 1s ease-in-out infinite;
+  }
+
+  .bg-hero-gradient {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #6366f1 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+  }
+
+  .glass-effect {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .font-heading {
+    font-family: var(--font-poppins), system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .font-body {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-weight: 400;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono), monospace;
+  }
+
+  .text-elegant {
+    font-family: var(--font-poppins), system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+  to {
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.6), 0 0 40px rgba(139, 92, 246, 0.3);
+  }
+}
+
+@keyframes tilt {
+  0%, 50%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(1deg);
+  }
+  75% {
+    transform: rotate(-1deg);
+  }
+}
+
+@keyframes wiggle {
+  0%, 7% {
+    transform: rotateZ(0);
+  }
+  15% {
+    transform: rotateZ(-15deg);
+  }
+  20% {
+    transform: rotateZ(10deg);
+  }
+  25% {
+    transform: rotateZ(-10deg);
+  }
+  30% {
+    transform: rotateZ(6deg);
+  }
+  35% {
+    transform: rotateZ(-4deg);
+  }
+  40%, 100% {
+    transform: rotateZ(0);
+  }
+}
+
+/* Print Styles */
+@media print {
+  /* Hide non-essential elements when printing */
+  .no-print, 
+  .floating-actions,
+  .particles-background,
+  .cursor-trail,
+  nav,
+  .back-to-top,
+  .social-links,
+  .floating-action-button {
+    display: none !important;
+  }
+
+  /* Optimize layout for printing */
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+
+  /* Ensure proper page breaks */
+  .section {
+    page-break-inside: avoid;
+    margin-bottom: 20pt;
+  }
+
+  .card {
+    background: white !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    margin-bottom: 10pt;
+  }
+
+  /* Headings */
+  .section-title {
+    color: #333 !important;
+    font-size: 18pt;
+    margin-bottom: 10pt;
+    page-break-after: avoid;
+  }
+
+  .section-subtitle {
+    color: #666 !important;
+    font-size: 12pt;
+    margin-bottom: 15pt;
+  }
+
+  /* Skills section optimization */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10pt;
+  }
+
+  .skill-tag {
+    background: #f0f0f0 !important;
+    color: #333 !important;
+    border: 1px solid #ccc !important;
+  }
+
+  /* Timeline adjustments */
+  .timeline-line,
+  .timeline-dot {
+    display: none;
+  }
+
+  .experience-item,
+  .education-item {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    text-align: left !important;
+  }
+
+  /* Contact information */
+  .contact-info {
+    flex-direction: column;
+    gap: 5pt;
+  }
+
+  /* Links */
+  a {
+    color: black !important;
+    text-decoration: underline;
+  }
+
+  /* Font adjustments */
+  .font-heading,
+  .section-title {
+    font-family: 'Times New Roman', serif !important;
+  }
+
+  .font-body {
+    font-family: 'Times New Roman', serif !important;
+  }
+
+  /* Ensure proper margins */
+  @page {
+    margin: 1in;
+    size: A4;
+  }
+
+  /* Hero section for CV */
+  #home {
+    min-height: auto !important;
+    padding: 20pt 0;
+  }
+
+  /* Remove animations and transitions */
+  * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  /* Contact section adjustments */
+  .contact-form {
+    display: none;
+  }
+
+  .contact-info-section {
+    width: 100%;
+  }
+}
